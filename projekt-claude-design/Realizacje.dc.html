@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>WUU.DESIGN – realizacje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F5}
+a{color:#161616;text-decoration:none}a:hover{color:#6E6E6E}
+.btn{transition:background .25s,color .25s}
+.btn-l:hover{background:#C28971!important;color:#161616!important}
+.card{position:relative;transition:transform .3s}
+.card::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:#C28971;transition:width .45s}
+.card:hover::after{width:100%}
+.ph{transition:background .4s,color .4s}
+.proj:hover .ph{background:#395058!important;color:#F6F6F5!important}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:#C28971;vertical-align:middle;margin-right:12px}
+.ulink{transition:border-color .25s}.ulink:hover{border-color:#C28971!important}
+.f label{display:block;font-size:12px;color:#A6A6A6;margin:0 0 6px}
+.f input,.f select,.f textarea{width:100%;box-sizing:border-box;background:#222222;border:1px solid #444444;color:#F6F6F5;font:inherit;font-size:14px;padding:12px 14px;border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#C28971}
+[data-track]::-webkit-scrollbar{display:none}
+.serif{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400}
+.cs-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid #444444;color:#F6F6F5;cursor:pointer;transition:border-color .25s,color .25s}
+.cs-btn:hover{border-color:#C28971;color:#C28971}
+.cs-dot{width:28px;height:44px;padding:0;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cs-dot span{display:block;width:20px;height:2px;background:#555555;transition:background .3s}
+.cs-dot.is-on span{background:#C28971}
+.flt{font:inherit;font-size:13px;padding:10px 16px;border:1px solid #CDCDC8;background:transparent;color:#161616;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.flt:hover{border-color:#161616}
+.flt.is-on{background:#161616;border-color:#161616;color:#F6F6F5}
+.flt:focus-visible{outline:2px solid #C28971;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:'Syne',system-ui,sans-serif;color:#161616;background:#F6F6F5;width:100%">
+<header style="background:#161616;color:#F6F6F5">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:28px 48px"><nav style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<a href="Main.dc.html" aria-label="WUU.DESIGN – strona główna" style="display:flex;align-items:center;gap:14px"><img src="/_blob/c22b046b96e72cb408cb29ba970f8399" alt="" style="height:40px;width:auto;display:block"><img src="/_blob/633f4ed4658905d9f93bc76fe5628e0e" alt="WUU.DESIGN" style="height:13px;width:auto;display:block"></a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:13px"><a href="RealizacjePodKlucz.dc.html" style="color:#A6A6A6">Pod klucz</a><a href="ProjektowanieWnetrz.dc.html" style="color:#A6A6A6">Wnętrza</a><a href="MebleNaWymiar.dc.html" style="color:#A6A6A6">Meble</a><a href="Realizacje.dc.html" style="color:#F6F6F5;border-bottom:1px solid #C28971;padding-bottom:4px">Realizacje</a><a href="Proces.dc.html" style="color:#A6A6A6">Proces</a><a href="Kontakt.dc.html" style="color:#A6A6A6">Kontakt</a></div>
+<a href="Kontakt.dc.html" style="color:#F6F6F5;font-size:13px;border:1px solid #6E6E6E;padding:12px 18px">Zgłoś inwestycję</a>
+</nav></div>
+</header>
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:28px 48px 0"><p style="margin:0;font-size:12px;color:#6E6E6E"><a href="Main.dc.html" style="color:#6E6E6E">Strona główna</a> <span style="color:#C28971;margin:0 8px">/</span> Realizacje</p></section>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:64px 48px 48px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">
+<h1 style="margin:0;font-weight:500;font-size:clamp(56px,8vw,120px);line-height:0.95;letter-spacing:-0.04em">Reali<span class="serif">zacje.</span></h1>
+<p style="margin:0;max-width:420px;font-size:16px;line-height:1.75;color:#5E5E5E">Każda realizacja to inna skala i inny zakres naszej pracy: od samego projektu po inwestycje prowadzone od pierwszego szkicu do przekazania kluczy.</p>
+</div>
+<div role="group" aria-label="Filtruj realizacje" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:28px;border-top:1px solid #161616"><button type="button" class="flt {{ f0 }}" aria-pressed="{{ fp0 }}" onClick="{{ fGo0 }}">Wszystkie</button><button type="button" class="flt {{ f1 }}" aria-pressed="{{ fp1 }}" onClick="{{ fGo1 }}">Domy i mieszkania</button><button type="button" class="flt {{ f2 }}" aria-pressed="{{ fp2 }}" onClick="{{ fGo2 }}">Wnętrza komercyjne</button><button type="button" class="flt {{ f3 }}" aria-pressed="{{ fp3 }}" onClick="{{ fGo3 }}">Pod klucz</button><button type="button" class="flt {{ f4 }}" aria-pressed="{{ fp4 }}" onClick="{{ fGo4 }}">Meble</button><button type="button" class="flt {{ f5 }}" aria-pressed="{{ fp5 }}" onClick="{{ fGo5 }}">Zmiana funkcji obiektu</button></div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:24px 48px 112px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 24px"><sc-if value="{{ show0 }}" hint-placeholder-val="{{ true }}"><a href="#case" class="proj" style="grid-column:span 2;display:block;color:#161616"><div style="position:relative"><img src="/_blob/db2e3533259c1ed055cdcb09fe1e7fca" alt="Kuchnia po przebudowie domu w Jabłonicy" style="display:block;width:100%;height:520px;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#F6F6F5;font-size:11px;padding:6px 10px;color:#161616">Pod klucz</span></div><p style="margin:14px 0 2px;font-size:18px;font-weight:600">Dom jednorodzinny, Jabłonica</p><p style="margin:0;font-size:13px;color:#6E6E6E">[XX] m² · 2025 · przebudowa, nowy układ i funkcja wnętrz</p></a></sc-if><sc-if value="{{ show1 }}" hint-placeholder-val="{{ true }}"><a href="#case" class="proj" style="display:block;color:#161616"><div style="position:relative"><img src="/_blob/a0e39e985ddbaeff92115180a9766284" alt="Kuchnia w apartamencie na wynajem przy ul. Targowej" style="display:block;width:100%;height:250px;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#F6F6F5;font-size:11px;padding:6px 10px;color:#161616">Projekt i meble</span></div><p style="margin:14px 0 2px;font-size:18px;font-weight:600">Apartament na wynajem, ul. Targowa</p><p style="margin:0;font-size:13px;color:#6E6E6E">[XX] m² · 2024</p></a></sc-if><sc-if value="{{ show2 }}" hint-placeholder-val="{{ true }}"><a href="#case" class="proj" style="display:block;color:#161616"><div style="position:relative"><img src="/_blob/a72661fdee6a9ecacea36b3e33f7a713" alt="Gabinet lekarski w klinice w Brzegu" style="display:block;width:100%;height:250px;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#F6F6F5;font-size:11px;padding:6px 10px;color:#161616">Wnętrze komercyjne</span></div><p style="margin:14px 0 2px;font-size:18px;font-weight:600">Klinika medyczna, Brzeg</p><p style="margin:0;font-size:13px;color:#6E6E6E">[XX] m² · [rok]</p></a></sc-if><sc-if value="{{ show3 }}" hint-placeholder-val="{{ true }}"><a href="#case" class="proj" style="display:block;color:#161616"><div style="position:relative"><img src="/_blob/c90f670d1bedc35742d3022f678e8c15" alt="Salon z kuchnią w mieszkaniu w Warszawie" style="display:block;width:100%;height:360px;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#F6F6F5;font-size:11px;padding:6px 10px;color:#161616">Projekt wnętrz</span></div><p style="margin:14px 0 2px;font-size:18px;font-weight:600">Mieszkanie, Warszawa</p><p style="margin:0;font-size:13px;color:#6E6E6E">[XX] m² · [rok]</p></a></sc-if><sc-if value="{{ show4 }}" hint-placeholder-val="{{ true }}"><a href="#case" class="proj" style="display:block;color:#161616"><div style="position:relative"><img src="/_blob/3cbf29cdbbf85cb729118029b9ccd823" alt="Siłownia w zaadaptowanej hali z ceglanymi słupami" style="display:block;width:100%;height:360px;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#F6F6F5;font-size:11px;padding:6px 10px;color:#161616">Zmiana funkcji obiektu</span></div><p style="margin:14px 0 2px;font-size:18px;font-weight:600">Siłownia, [miasto]</p><p style="margin:0;font-size:13px;color:#6E6E6E">[XX] m² · [rok]</p></a></sc-if><sc-if value="{{ show5 }}" hint-placeholder-val="{{ true }}"><a href="#case" class="proj" style="display:block;color:#161616"><div style="position:relative"><img src="/_blob/60f4532aa7b9ddcc6e23f1ae94ee849a" alt="Kuchnia z białymi frontami i ceglaną ścianą w Nowym Targu" style="display:block;width:100%;height:360px;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#F6F6F5;font-size:11px;padding:6px 10px;color:#161616">Meble na wymiar</span></div><p style="margin:14px 0 2px;font-size:18px;font-weight:600">Kuchnia, Nowy Targ</p><p style="margin:0;font-size:13px;color:#6E6E6E">[rok]</p></a></sc-if></div>
+<sc-if value="{{ noneShown }}" hint-placeholder-val="{{ false }}"><p style="margin:24px 0 0;font-size:15px;color:#6E6E6E">Realizacje w tej kategorii wkrótce.</p></sc-if>
+<div style="display:flex;justify-content:center;margin-top:56px"><span style="font-size:14px;padding:16px 28px;border:1px solid #161616">Pokaż więcej realizacji</span></div>
+</section>
+
+<section id="case" style="background:#161616;color:#F6F6F5">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:112px 48px 0">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div><span style="display:inline-block;background:#C28971;color:#161616;font-size:12px;padding:8px 12px">Case study</span>
+<h2 style="margin:24px 0 0;font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.05">Klinika medyczna <span class="serif">w Brzegu.</span></h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,auto);gap:8px 32px;font-size:13px;color:#A6A6A6"><span>Miasto</span><span>Powierzchnia</span><span>Rok</span><span>Zakres</span><b style="color:#F6F6F5;font-weight:600">Brzeg</b><b style="color:#F6F6F5;font-weight:600">[XX] m²</b><b style="color:#F6F6F5;font-weight:600">[rok]</b><b style="color:#F6F6F5;font-weight:600">Dokumentacja i zabudowa meblowa</b></div>
+</div>
+</div>
+<div class="proj" style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:48px 48px 0"><video controls="controls" playsinline="playsinline" preload="metadata" poster="/_blob/cffaf7db7093069b65288e9df9a2f733" aria-label="Wideo z gotowej realizacji kliniki w Brzegu" style="display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#161616"><source src="/_blob/5a23b0252016771a29805fbc86b8fcff" type="video/mp4"></video></div>
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:56px 48px 112px;display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 320px;min-width:0"><p style="margin:0;font-size:18px;line-height:1.7;color:#F6F6F5">Otrzymaliśmy gotowy projekt architektury z układem funkcjonalnym. Na jego podstawie przygotowaliśmy pełną dokumentację technologiczno-wykonawczą i wykonaliśmy całą zabudowę meblową kliniki – w terminie wyznaczonym umową.</p>
+<div style="margin-top:40px"><sc-if value="{{ cs0 }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><img src="/_blob/fce76308d5421d65dd8c588fb4292646" alt="Lada recepcji z dębowymi ramami i lamelami" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/231a01bb51bf6f757b7ce1c57c9d2e4f" alt="Gabinet z zabudową umywalkową i biurkiem" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/cffefbbbea7224af2e1f7d8caaf01246" alt="Dębowa wnęka garderobiana w korytarzu" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/39c886848374e13a150466f7d059117d" alt="Detal: dębowa konstrukcja lady recepcji" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></div></sc-if><sc-if value="{{ cs1 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><img src="/_blob/7827eaacf4b290722ea5c42b058a8d39" alt="Stanowiska pracy za ladą recepcji" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/d1816344d034938582e11cfdf23ba00a" alt="Biurko lekarskie na stalowej ramie" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/015d09f4e5f94faf2f7fac064ab3f442" alt="Wysoka zabudowa szaf w pomieszczeniu socjalnym" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/41463e7e59d4e628137d6ac76d8ef712" alt="Detal: szuflady z frontami akrylowymi" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></div></sc-if><sc-if value="{{ cs2 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><img src="/_blob/1228d5776f99507cb55d5a394d457ea7" alt="Dębowe ramy lady i strefa poczekalni" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/0b2ad0227e6a995c10328f63a8c51730" alt="Gabinet USG z zabudową meblową" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/538ba67999393b8d7e382618a235cdab" alt="Zabudowa z blatem i szafkami górnymi" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/f5b53934b767cc60e96aaef6c4a726f7" alt="Detal: przepust kablowy w blacie biurka" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></div></sc-if><sc-if value="{{ cs3 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><img src="/_blob/a6dad56162ceac723dba060fbfd81ede" alt="Lamele i lada recepcji przy wejściu do korytarza" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/c024b98e5422ed4d7aff3ba8af232954" alt="Zabudowa umywalkowa w gabinecie" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/e17a59e1325a98ad199f72e6a00f0c5f" alt="Wnęka na ekspres w zabudowie socjalnej" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/_blob/d46465d9c37eecfc5fc2a075992796dd" alt="Detal: zawias i wnętrze szafki" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></div></sc-if><div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px"><p style="margin:0;font-size:13px;color:#A6A6A6"><span style="color:#C28971">{{ csNum }}</span> · {{ csLabel }}</p><div style="display:flex;align-items:center;gap:4px"><button type="button" class="cs-btn" aria-label="Poprzednie zdjęcia" onClick="{{ csPrev }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><sc-for list="{{ csDots }}" as="d" hint-placeholder-count="4"><button type="button" class="cs-dot {{ d.cls }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span></span></button></sc-for><button type="button" class="cs-btn" aria-label="Następne zdjęcia" onClick="{{ csNext }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div></div></div>
+<div style="flex:2 1 560px;min-width:0;border-bottom:1px solid #333333"><div style="padding:28px 0;border-top:1px solid #333333;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 32px"><p style="margin:0;font-size:13px;letter-spacing:0.1em;color:#C28971;font-weight:600">WYZWANIE</p><p style="margin:0;font-size:15px;line-height:1.7;color:#A6A6A6">Zabudowa dla placówki medycznej musi być higieniczna, trwała i dokładnie dopasowana do projektu architekta. Do tego elementy stalowe w kolorystyce wnętrza i sztywny termin oddania.</p></div><div style="padding:28px 0;border-top:1px solid #333333;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 32px"><p style="margin:0;font-size:13px;letter-spacing:0.1em;color:#C28971;font-weight:600">ROZWIĄZANIE</p><p style="margin:0;font-size:15px;line-height:1.7;color:#A6A6A6">Całą zabudowę wykonaliśmy we własnej pracowni: fronty akrylowe Newmann z powłoką antybakteryjną, płyty EGGER, okucia Blum. Konstrukcje stalowe i ich lakierowanie proszkowe w dobranym kolorze zrealizował nasz stały partner. Pomiar laserowy Leica oraz rozkrój i nawierty na centrum CNC zapewniły precyzję wykonania.</p></div><div style="padding:28px 0;border-top:1px solid #333333;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 32px"><p style="margin:0;font-size:13px;letter-spacing:0.1em;color:#C28971;font-weight:600">EFEKT</p><p style="margin:0;font-size:15px;line-height:1.7;color:#A6A6A6">Inwestycję oddaliśmy dwa tygodnie przed terminem z umowy. Klinika mogła wcześniej przyjąć pierwszych pacjentów – i wcześniej zacząć zarabiać.</p></div>
+<div style="padding:28px 0;border-top:1px solid #333333"><p style="margin:0 0 10px;font-size:13px;letter-spacing:0.1em;color:#C28971;font-weight:600">OPINIA KLIENTA</p><p class="serif" style="margin:0;font-size:22px;line-height:1.5;color:#F6F6F5">[Cytat od klienta, gdy będzie dostępny.]</p></div>
+</div>
+</div>
+</section>
+
+<section style="background:#EAEAE7">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:104px 48px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between">
+<h2 style="margin:0;font-weight:500;font-size:clamp(36px,4.4vw,56px);line-height:1.05;max-width:640px">Twoja inwestycja <span class="serif">może być następna.</span></h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="Kontakt.dc.html" class="btn btn-l" style="background:#395058;color:#F6F6F5;font-size:15px;padding:18px 30px">Zgłoś inwestycję</a>
+<a href="RealizacjePodKlucz.dc.html" class="ulink" style="font-size:15px;padding:18px 24px;border:1px solid #161616">Jak pracujemy pod klucz</a>
+</div>
+</div>
+</section>
+
+<footer id="formularz" style="background:#161616;color:#A6A6A6;font-size:13px;border-top:3px solid #395058">
+<div style="max-width:1280px;margin:0 auto;padding:96px 48px 56px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:72px">
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:36px">
+<img src="/_blob/94138a48287b5b2946d07d17b4bdeff2" alt="WUU.DESIGN" style="height:96px;width:auto;align-self:flex-start;display:block">
+<div><p style="margin:0 0 6px;font-size:12px;color:#C28971">Adres</p><p style="margin:0;line-height:1.8;color:#F6F6F5">WUU.DESIGN<br>ul. Marka Grechuty 6B/69<br>45-807 Opole</p></div>
+<div><p style="margin:0 0 6px;font-size:12px;color:#C28971">Kontakt</p><p style="margin:0;line-height:1.8"><a href="tel:+48780424519" style="color:#F6F6F5">+48 780 424 519</a><br><a href="mailto:info@wuu.design" style="color:#F6F6F5">info@wuu.design</a></p></div>
+<div><p style="margin:0 0 6px;font-size:12px;color:#C28971">Obszar działania</p><p style="margin:0;line-height:1.8">Opolskie · Śląskie · Dolnośląskie<br>NIP 754 259 12 77</p></div>
+</div>
+<sc-if value="{{ ftNotSent }}" hint-placeholder-val="{{ true }}"><form class="f" noValidate="{{ true }}" onSubmit="{{ ftSubmit }}" style="flex:2 1 560px;min-width:0">
+<h2 style="margin:0 0 8px;font-weight:500;font-size:40px;line-height:1.1;color:#F6F6F5">Zgłoś <span class="serif" style="color:#C28971">inwestycję.</span></h2>
+<p style="margin:0 0 32px;font-size:14px;line-height:1.7;max-width:560px">Opisz inwestycję i dołącz rzut lub dokumentację. Odezwiemy się w ciągu 1 dnia roboczego, żeby umówić bezpłatną konsultację.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+<div><label for="f-rodzaj">Rodzaj inwestycji</label><select id="f-rodzaj"><option>Dom</option><option>Mieszkanie</option><option>Lokal komercyjny</option><option>Inne</option></select></div>
+<div><label for="f-usluga">Czego potrzebujesz?</label><select id="f-usluga"><option>Realizacja pod klucz</option><option>Projekt wnętrz</option><option>Meble na wymiar</option><option>Zarządzanie i nadzór</option><option>Projekt architektoniczny</option></select></div>
+<div><label for="f-miasto">Lokalizacja inwestycji</label><input id="f-miasto" type="text" placeholder="Opole"></div>
+<div><label for="f-pow">Powierzchnia</label><select id="f-pow"><option>[przedziały do ustalenia]</option></select></div>
+<div><label for="f-budzet">Przewidywany budżet</label><select id="f-budzet"><option>[przedziały do ustalenia]</option></select></div>
+<div><label for="f-etap">Etap inwestycji</label><select id="f-etap"><option>Działka</option><option>Projekt budowlany</option><option>Stan surowy</option><option>Stan deweloperski</option><option>Remont</option><option>Przebudowa lub zmiana funkcji budynku</option></select></div>
+<div><label for="f-termin">Planowany termin rozpoczęcia</label><select id="f-termin"><option>Do 3 miesięcy</option><option>3–6 miesięcy</option><option>6–12 miesięcy</option><option>Później</option></select></div>
+<div><label for="f-plik">Rzut lub dokumentacja</label><input id="f-plik" type="file"></div>
+<div style="grid-column:1/-1"><label for="f-opis">Opisz krótko swoją inwestycję (opcjonalnie)</label><textarea id="f-opis" rows="4"></textarea></div>
+<div><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" type="text" autocomplete="name"></div>
+<div><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+<div><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" autocomplete="email"></div>
+</div>
+<p role="alert" style="margin:20px 0 0;font-size:13px;color:#E0A48C">{{ ftErr }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:20px">
+<label style="display:flex;gap:10px;align-items:flex-start;max-width:520px;margin:0;font-size:12px;line-height:1.6"><input type="checkbox" name="zgoda" style="width:16px;height:16px;margin:2px 0 0;flex:none;padding:0">Wyrażam zgodę na przetwarzanie moich danych w celu obsługi zapytania zgodnie z Polityką prywatności.</label>
+<button type="submit" class="btn btn-l" style="background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:15px;padding:18px 30px;cursor:pointer">Wyślij zgłoszenie</button>
+</div>
+</form></sc-if><sc-if value="{{ ftSent }}" hint-placeholder-val="{{ false }}"><div role="status" style="flex:2 1 560px;min-width:0;padding:8px 0">
+<p class="eyebrow" style="margin:0 0 16px;font-size:12px;letter-spacing:0.14em;color:#C28971">DZIĘKUJEMY</p>
+<h2 style="margin:0 0 16px;font-weight:500;font-size:40px;line-height:1.1;color:#F6F6F5">Zgłoszenie <span class="serif" style="color:#C28971">wysłane.</span></h2>
+<p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#A6A6A6;max-width:520px">Odezwiemy się w ciągu 1 dnia roboczego, żeby umówić bezpłatną konsultację.</p>
+<button type="button" onClick="{{ ftReset }}" class="btn btn-l" style="background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:14px;padding:14px 24px;cursor:pointer">Wyślij kolejne zgłoszenie</button>
+</div></sc-if>
+</div>
+<div style="max-width:1280px;margin:0 auto;padding:24px 48px 40px;box-sizing:border-box;border-top:1px solid #333333;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:12px">
+<span>© 2026 WUU.DESIGN</span><a href="#start" style="color:#A6A6A6">Polityka prywatności</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5500}}'>
+class Component extends DCLogic {
+renderVals() {
+return Object.assign(this._rv0(),this._ftVals());
+}
+_ftVals() {
+const st=this.state||{};
+return {ftNotSent:!st.ftSent,ftSent:!!st.ftSent,ftErr:st.ftErr||'',
+ftSubmit:(e)=>{e.preventDefault();const el=e.currentTarget.elements;const v=k=>((el[k]&&el[k].value)||'').trim();
+if(!v('imie')||!v('tel')||!v('mail')){this.setState({ftErr:'Uzupełnij imię i nazwisko, telefon i e-mail.'});return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))){this.setState({ftErr:'Sprawdź adres e-mail.'});return}
+if(!el.zgoda||!el.zgoda.checked){this.setState({ftErr:'Zaznacz zgodę na przetwarzanie danych.'});return}
+this.setState({ftSent:true,ftErr:''})},
+ftReset:()=>this.setState({ftSent:false,ftErr:''})};
+}
+_rv0() {
+const L=["Recepcja, gabinet i detale","Stanowiska pracy i zabudowy","Poczekalnia i gabinet USG","Wejście, gabinet i zaplecze"],N=L.length;const i=((this.state&&this.state.cs)||0);
+const go=(k)=>()=>this.setState({cs:(k+N)%N});
+const FC=[[1, 3, 5], [1, 4], [2, 4], [1], [2, 5], [1, 4]];const fa=(this.state&&this.state.flt)||0;
+const fv={};for(let k=0;k<6;k++){fv['f'+k]=k===fa?'is-on':'';fv['fp'+k]=k===fa?'true':'false';fv['fGo'+k]=()=>this.setState({flt:k});}
+let shown=0;FC.forEach((c,j)=>{const s=fa===0||c.indexOf(fa)>=0;fv['show'+j]=s;if(s)shown++;});fv.noneShown=shown===0;
+return Object.assign(fv,{cs0:i===0,cs1:i===1,cs2:i===2,cs3:i===3,csNum:('0'+(i+1)).slice(-2)+' / '+('0'+N).slice(-2),csLabel:L[i],
+csPrev:go(i-1),csNext:go(i+1),csDots:L.map((l,k)=>({cls:k===i?'is-on':'',label:'Pokaż: '+l,go:go(k)}))});
+}
+}
+</script>
+</body>
+</html>

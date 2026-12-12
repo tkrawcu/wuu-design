@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>WUU.DESIGN – realizacje pod klucz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F5}
+a{color:#161616;text-decoration:none}a:hover{color:#6E6E6E}
+.btn{transition:background .25s,color .25s}
+.btn-l:hover{background:#C28971!important;color:#161616!important}
+.card{position:relative;transition:transform .3s}
+.card::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:#C28971;transition:width .45s}
+.card:hover::after{width:100%}
+.ph{transition:background .4s,color .4s}
+.proj:hover .ph{background:#395058!important;color:#F6F6F5!important}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:#C28971;vertical-align:middle;margin-right:12px}
+.ulink{transition:border-color .25s}.ulink:hover{border-color:#C28971!important}
+.f label{display:block;font-size:12px;color:#A6A6A6;margin:0 0 6px}
+.f input,.f select,.f textarea{width:100%;box-sizing:border-box;background:#222222;border:1px solid #444444;color:#F6F6F5;font:inherit;font-size:14px;padding:12px 14px;border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#C28971}
+[data-track]::-webkit-scrollbar{display:none}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .25s;display:inline-block}
+.step-dot{transition:background .35s,border-color .35s,color .35s}
+.step-title{transform-origin:left center;transition:transform .35s,color .35s;max-width:89%}
+.step.is-active .step-dot{background:#C28971!important;border-color:#C28971!important;color:#161616}
+.step.is-active .step-title{transform:scale(1.12)}
+@media (hover:hover){.step:hover .step-dot{background:#C28971!important;border-color:#C28971!important;color:#161616}.step:hover .step-title{transform:scale(1.12)}}
+.serif{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;box-sizing:border-box;padding:18px 16px;background:transparent;border:0;border-left:3px solid transparent;font:inherit;font-size:15px;color:#161616;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.opt:hover{background:#EAEAE7}
+.opt-dot{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;border:1.5px solid #A6A6A6;box-sizing:border-box;transition:border-color .25s,background .25s,box-shadow .25s}
+.opt.is-sel{background:#EAEAE7;border-left-color:#C28971;font-weight:600}
+.opt.is-sel .opt-dot{border-color:#C28971;background:#C28971;box-shadow:inset 0 0 0 3px #EAEAE7}
+.opt:focus-visible{outline:2px solid #395058;outline-offset:-2px}
+.cmp-cta:disabled{opacity:.45;cursor:not-allowed!important}
+.fm label{display:block;font-size:12px;color:#6E6E6E;margin:0 0 6px}
+.fm input[type=text],.fm input[type=tel],.fm input[type=email],.fm textarea{width:100%;box-sizing:border-box;background:#FFFFFF;border:1px solid #CDCDC8;color:#161616;font:inherit;font-size:14px;padding:12px 14px;border-radius:0}
+.fm input:focus,.fm textarea:focus{outline:none;border-color:#C28971}
+.bn-row{display:flex;gap:2px;align-items:stretch}
+.bn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:0;padding:20px 20px;background:#F6F6F5;border:0;font:inherit;color:#161616;text-align:left;cursor:pointer;transition:flex-grow .5s ease,background .35s}
+.bn-head{display:flex;align-items:center;gap:14px}
+.bn-ico{flex:none;color:#395058;transition:color .35s}
+.bn-t{font-size:14px;font-weight:600;line-height:1.3}
+.bn-d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s,margin .35s}
+.bn-d>span{overflow:hidden;font-size:13px;line-height:1.6;color:#5E5E5E}
+.bn.is-on{flex-grow:2.6;background:#FFFFFF}
+.bn.is-on .bn-ico{color:#C28971}
+.bn.is-on .bn-d{grid-template-rows:1fr;opacity:1;margin-top:12px}
+.bn:focus-visible{outline:2px solid #C28971;outline-offset:-2px}
+.bn-ico *{stroke-dasharray:1;stroke-dashoffset:1}
+.bn-row.is-seen .bn-ico *{animation:bnDraw 1.1s ease forwards}
+.bn-row.is-seen .bn:nth-child(2) .bn-ico *{animation-delay:.12s}.bn-row.is-seen .bn:nth-child(3) .bn-ico *{animation-delay:.24s}.bn-row.is-seen .bn:nth-child(4) .bn-ico *{animation-delay:.36s}.bn-row.is-seen .bn:nth-child(5) .bn-ico *{animation-delay:.48s}.bn-row.is-seen .bn:nth-child(6) .bn-ico *{animation-delay:.6s}
+.bn-row.is-seen .bn.is-on .bn-ico *{animation:bnRedraw .9s ease forwards}
+.ico3 path{transform-origin:32px 32px}
+.bn-row.is-seen .bn.is-on .ico3 path{animation:bnRedraw .9s ease forwards,bnTick 2.4s linear .9s infinite}
+@keyframes bnDraw{to{stroke-dashoffset:0}}
+@keyframes bnRedraw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes bnTick{to{transform:rotate(360deg)}}
+@media (max-width:900px){.bn-row{flex-direction:column}.bn{flex:none}.bn.is-on{flex-grow:0}}
+@media (prefers-reduced-motion:reduce){.bn-ico *{stroke-dashoffset:0!important;animation:none!important}.bn,.bn-d{transition:none}}
+.cmp-grid{display:grid;grid-template-columns:26% minmax(0,1fr) minmax(0,1fr)}
+.cmp-lbl{font-weight:500;font-size:14px;color:#5E5E5E;padding:18px 16px 18px 0}
+@media (max-width:700px){
+.cmp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cmp-lbl-empty{display:none}
+.cmp-lbl{grid-column:1/-1;padding:16px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6E6E6E}
+.cmp-head>div{font-size:14px!important;padding:12px!important}
+.opt{padding:12px 10px 16px;font-size:14px;gap:8px}
+}
+</style>
+</helmet>
+<div style="font-family:'Syne',system-ui,sans-serif;color:#161616;background:#F6F6F5;width:100%">
+
+<header style="background:#161616;color:#F6F6F5">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:28px 48px"><nav style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<a href="Main.dc.html" aria-label="WUU.DESIGN – strona główna" style="display:flex;align-items:center;gap:14px"><img src="/_blob/c22b046b96e72cb408cb29ba970f8399" alt="" style="height:40px;width:auto;display:block"><img src="/_blob/633f4ed4658905d9f93bc76fe5628e0e" alt="WUU.DESIGN" style="height:13px;width:auto;display:block"></a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:13px"><a href="RealizacjePodKlucz.dc.html" style="color:#F6F6F5;border-bottom:1px solid #C28971;padding-bottom:4px">Pod klucz</a><a href="ProjektowanieWnetrz.dc.html" style="color:#A6A6A6">Wnętrza</a><a href="MebleNaWymiar.dc.html" style="color:#A6A6A6">Meble</a><a href="Realizacje.dc.html" style="color:#A6A6A6">Realizacje</a><a href="Proces.dc.html" style="color:#A6A6A6">Proces</a><a href="Kontakt.dc.html" style="color:#A6A6A6">Kontakt</a></div>
+<a href="Kontakt.dc.html" style="color:#F6F6F5;font-size:13px;border:1px solid #6E6E6E;padding:12px 18px">Zgłoś inwestycję</a>
+</nav></div>
+</header>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:28px 48px 0">
+<p style="margin:0;font-size:12px;color:#6E6E6E"><a href="Main.dc.html" style="color:#6E6E6E">Strona główna</a> <span style="color:#C28971;margin:0 8px">/</span> Realizacje pod klucz</p>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:56px 48px 96px;display:flex;flex-wrap:wrap;gap:56px;align-items:stretch">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px">
+<div>
+<p class="eyebrow" style="margin:0 0 24px;font-size:12px;letter-spacing:0.14em;color:#6E6E6E">USŁUGA GŁÓWNA</p>
+<h1 style="margin:0;font-weight:500;font-size:clamp(48px,6vw,88px);line-height:1;letter-spacing:-0.03em">Realizacje<br><span class="serif">pod klucz.</span></h1>
+<p style="margin:32px 0 0;max-width:520px;font-size:17px;line-height:1.75;color:#5E5E5E">Prowadzimy inwestycję od pierwszej konsultacji do przekazania kluczy. Projektujemy, tworzymy meble we własnej pracowni, realizujemy prace budowlane i wykończeniowe, a Ty dostajesz gotowe wnętrze – bez szukania i pilnowania kilkunastu firm.</p>
+<a href="#formularz" class="btn btn-l" style="display:inline-block;margin-top:36px;background:#161616;color:#F6F6F5;font-size:14px;padding:16px 26px">Umów bezpłatną konsultację inwestycji</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #161616">
+<div style="padding:18px 16px 0 0"><p class="serif" style="margin:0;font-size:40px;color:#395058">1</p><p style="margin:4px 0 0;font-size:13px;color:#5E5E5E">opiekun inwestycji</p></div>
+<div style="padding:18px 16px 0 0"><p class="serif" style="margin:0;font-size:40px;color:#395058">1</p><p style="margin:4px 0 0;font-size:13px;color:#5E5E5E">umowa</p></div>
+<div style="padding:18px 0 0 0"><p class="serif" style="margin:0;font-size:40px;color:#395058">1</p><p style="margin:4px 0 0;font-size:13px;color:#5E5E5E">harmonogram</p></div>
+</div>
+</div>
+<div class="proj" style="flex:1 1 440px;min-width:0;position:relative">
+<img src="/_blob/549eeb93db2e61e9c62bafcfd247c312" alt="Salon z jadalnią i kuchnią w domu w Lędzinach, realizacja pod klucz" style="display:block;width:100%;height:100%;min-height:600px;object-fit:cover">
+<div style="position:absolute;left:0;bottom:0;background:#395058;color:#F6F6F5;padding:20px 24px;max-width:300px"><p style="margin:0;font-size:12px;color:#DCE3E5">Jeden partner.</p><p class="serif" style="margin:2px 0 0;font-size:24px">Kompletny proces.</p></div>
+</div>
+</section>
+
+<section style="background:#EAEAE7">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:96px 48px">
+<h2 style="margin:0 0 56px;font-weight:500;font-size:44px;line-height:1.1">Dla kogo <span class="serif">realizujemy.</span></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 32px"><div style="padding:8px 32px 8px 0;border-right:1px solid #CDCDC8;margin-right:-1px"><p class="serif" style="margin:0;font-size:56px;line-height:1;color:#395058">01</p><p style="margin:24px 0 10px;font-size:20px;font-weight:600">Klienci indywidualni</p><p style="margin:0;font-size:14px;line-height:1.7;color:#5E5E5E">Dom, mieszkanie lub apartament, który chcesz dostać gotowy, bez prowadzenia budowy na własną rękę.</p></div><div style="padding:8px 32px 8px 0;border-right:1px solid #CDCDC8;margin-right:-1px"><p class="serif" style="margin:0;font-size:56px;line-height:1;color:#395058">02</p><p style="margin:24px 0 10px;font-size:20px;font-weight:600">Klienci biznesowi</p><p style="margin:0;font-size:14px;line-height:1.7;color:#5E5E5E">Gabinety i kliniki, biura, lokale usługowe, gastronomia, apartamenty na wynajem. Jedna umowa, jeden harmonogram, jedna firma odpowiedzialna za efekt.</p></div><div style="padding:8px 32px 8px 0;border-right:1px solid #CDCDC8;margin-right:-1px"><p class="serif" style="margin:0;font-size:56px;line-height:1;color:#395058">03</p><p style="margin:24px 0 10px;font-size:20px;font-weight:600">Nowa funkcja obiektu</p><p style="margin:0;font-size:14px;line-height:1.7;color:#5E5E5E">Adaptujemy obiekty użytkowe na cele mieszkalne i przekształcamy domy oraz mieszkania w lokale usługowe: od projektu zmiany sposobu użytkowania po prace budowlane i wykończenie.</p></div></div>
+</div>
+</section>
+
+<section style="background:#161616;color:#F6F6F5">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:112px 48px;display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 320px;min-width:0">
+<p class="eyebrow" style="margin:0 0 20px;font-size:12px;letter-spacing:0.14em;color:#A6A6A6">CO OBEJMUJE</p>
+<h2 style="margin:0;font-weight:500;font-size:44px;line-height:1.1">Bierzemy na siebie <span class="serif" style="color:#C28971">kompletny proces.</span></h2>
+</div>
+<div style="flex:2 1 560px;min-width:0;border-bottom:1px solid #333333"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">01</span>Projekt</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Wnętrza, a w razie potrzeby także architektura: nowy budynek, przebudowa lub zmiana sposobu użytkowania. Wizualizacje i dokumentacja wykonawcza.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">02</span>Kosztorys</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Wiesz, ile kosztują poszczególne elementy, zanim cokolwiek zamówimy.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">03</span>Zakupy i logistyka</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Zamawiamy materiały, wyposażenie i oświetlenie, pilnujemy terminów dostaw.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">04</span>Prace budowlane, adaptacyjne i wykończeniowe</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Prowadzimy je i koordynujemy na każdym etapie.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">05</span>Meble</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Tworzymy je we własnej pracowni, równolegle z pracami wykończeniowymi.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">06</span>Nadzór</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Kontrolujemy jakość i zgodność z projektem.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 32px;padding:22px 0;border-top:1px solid #333333"><p style="margin:0;font-size:18px;font-weight:600;color:#F6F6F5;display:flex;align-items:baseline"><span style="flex:none;width:30px;color:#C28971;font-size:12px;font-weight:500">07</span>Odbiory</p><p style="margin:0;font-size:14px;line-height:1.7;color:#A6A6A6">Odbieramy prace, usuwamy usterki i przekazujemy gotową inwestycję.</p></div></div>
+</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap">
+<div style="flex:1 1 480px;min-width:0;background:#F6F6F5;padding:96px 48px;box-sizing:border-box">
+<div style="max-width:520px;margin-left:auto">
+<p style="margin:0 0 16px;font-size:12px;letter-spacing:0.14em;color:#6E6E6E">TWOJA ROLA</p>
+<h2 style="margin:0 0 28px;font-weight:500;font-size:40px;line-height:1.1">Ty <span class="serif">decydujesz.</span></h2>
+<p style="margin:0 0 10px;font-size:16px;padding:14px 0;border-top:1px solid #CDCDC8">Akceptujesz projekt</p>
+<p style="margin:0 0 10px;font-size:16px;padding:14px 0;border-top:1px solid #CDCDC8">Wybierasz materiały</p>
+<p style="margin:0;font-size:16px;padding:14px 0;border-top:1px solid #CDCDC8;border-bottom:1px solid #CDCDC8">Zatwierdzasz kosztorys</p>
+</div>
+</div>
+<div style="flex:1 1 480px;min-width:0;background:#395058;color:#F6F6F5;padding:96px 48px;box-sizing:border-box">
+<div style="max-width:520px">
+<p style="margin:0 0 16px;font-size:12px;letter-spacing:0.14em;color:#DCE3E5">NASZA ROLA</p>
+<h2 style="margin:0 0 28px;font-weight:500;font-size:40px;line-height:1.1">My <span class="serif">prowadzimy.</span></h2>
+<p style="margin:0;font-size:16px;line-height:1.75;color:#DCE3E5">Wszystko, co dzieje się pomiędzy, jest po naszej stronie. Masz jednego opiekuna inwestycji, który zna każdy szczegół, prowadzi harmonogram i informuje Cię o postępach. Na pytania w trakcie realizacji odpowiadamy w ciągu 1 dnia roboczego.</p>
+</div>
+</div>
+</section>
+
+<section style="background:#EAEAE7">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:56px 48px">
+<div class="bn-row {{ bnSeen }}" role="group" aria-label="Zalety realizacji pod klucz"><button type="button" class="bn {{ bn0 }}" aria-expanded="{{ bnx0 }}" onMouseEnter="{{ bnGo0 }}" onFocus="{{ bnGo0 }}" onClick="{{ bnGo0 }}"><span class="bn-head"><svg class="bn-ico ico0" aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle pathLength="1" cx="32" cy="22" r="10"/><path pathLength="1" d="M14 54c2-11 9-17 18-17s16 6 18 17"/></svg><span class="bn-t">Jeden opiekun inwestycji</span></span><span class="bn-d"><span>Jeden numer telefonu od pierwszej rozmowy do odbioru kluczy. Opiekun zna każdy szczegół inwestycji.</span></span></button><button type="button" class="bn {{ bn1 }}" aria-expanded="{{ bnx1 }}" onMouseEnter="{{ bnGo1 }}" onFocus="{{ bnGo1 }}" onClick="{{ bnGo1 }}"><span class="bn-head"><svg class="bn-ico ico1" aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path pathLength="1" d="M14 50l22-22"/><path pathLength="1" d="M36 28l6-6 8 8-6 6z"/><path pathLength="1" d="M50 50L28 28"/><path pathLength="1" d="M24 18a8 8 0 0 0 10 10L20 14a8 8 0 0 0 4 4z"/><path pathLength="1" d="M12 48l4 4"/></svg><span class="bn-t">Meble z własnej pracowni</span></span><span class="bn-d"><span>Pomiar laserowy Leica i obróbka na centrum CNC. Klinikę w Brzegu oddaliśmy 2 tygodnie przed terminem.</span></span></button><button type="button" class="bn {{ bn2 }}" aria-expanded="{{ bnx2 }}" onMouseEnter="{{ bnGo2 }}" onFocus="{{ bnGo2 }}" onClick="{{ bnGo2 }}"><span class="bn-head"><svg class="bn-ico ico2" aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect pathLength="1" x="12" y="10" width="34" height="40" rx="2"/><path pathLength="1" d="M19 20h20M19 27h14"/><circle pathLength="1" cx="44" cy="44" r="7"/><path pathLength="1" d="M40 50l-2 8 6-3 6 3-2-8"/></svg><span class="bn-t">2 lata gwarancji</span></span><span class="bn-d"><span>Dla klientów indywidualnych. Rok dla inwestycji komercyjnych.</span></span></button><button type="button" class="bn {{ bn3 }}" aria-expanded="{{ bnx3 }}" onMouseEnter="{{ bnGo3 }}" onFocus="{{ bnGo3 }}" onClick="{{ bnGo3 }}"><span class="bn-head"><svg class="bn-ico ico3" aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle pathLength="1" cx="32" cy="32" r="20"/><path pathLength="1" d="M32 20v12l8 6"/></svg><span class="bn-t">Odpowiedź w 1 dzień roboczy</span></span><span class="bn-d"><span>Na zgłoszenie i na każde pytanie w trakcie realizacji odpowiadamy w ciągu 1 dnia roboczego.</span></span></button><button type="button" class="bn {{ bn4 }}" aria-expanded="{{ bnx4 }}" onMouseEnter="{{ bnGo4 }}" onFocus="{{ bnGo4 }}" onClick="{{ bnGo4 }}"><span class="bn-head"><svg class="bn-ico ico4" aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect pathLength="1" x="14" y="24" width="26" height="26" rx="1"/><path pathLength="1" d="M20 24v-6h26v26h-6"/><path pathLength="1" d="M26 18v-6h26v26h-6"/></svg><span class="bn-t">Sprawdzone materiały</span></span><span class="bn-d"><span>EGGER, Cleaf, Woodeco, Newmann, Blum, Hettich, Peka – marki, z którymi pracujemy na co dzień.</span></span></button><button type="button" class="bn {{ bn5 }}" aria-expanded="{{ bnx5 }}" onMouseEnter="{{ bnGo5 }}" onFocus="{{ bnGo5 }}" onClick="{{ bnGo5 }}"><span class="bn-head"><svg class="bn-ico ico5" aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect pathLength="1" x="12" y="14" width="40" height="30" rx="2"/><path pathLength="1" d="M18 38l8-10 7 6 10-12"/><path pathLength="1" d="M26 52h12M32 44v8"/></svg><span class="bn-t">Kosztorys przed startem</span></span><span class="bn-d"><span>Wiesz, ile kosztuje każdy element, zanim cokolwiek zamówimy.</span></span></button></div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:112px 48px;display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 320px;min-width:0">
+<p class="eyebrow" style="margin:0 0 20px;font-size:12px;letter-spacing:0.14em;color:#6E6E6E">ETAPY</p>
+<h2 style="margin:0;font-weight:500;font-size:44px;line-height:1.1">Jak przebiega <span class="serif">realizacja.</span></h2>
+<p style="margin:28px 0 0;font-size:15px;line-height:1.75;color:#6E6E6E;max-width:380px">Czas realizacji zależy od skali i zakresu. Orientacyjnie: wnętrze mieszkania [XX] tygodni, wnętrze domu [XX] tygodni. Dokładny harmonogram dostajesz przed podpisaniem umowy.</p>
+</div>
+<div style="flex:2 1 560px;min-width:0"><div class="step" style="display:flex;gap:32px;position:relative;padding-bottom:40px"><div style="flex:none;width:48px;display:flex;flex-direction:column;align-items:center"><span class="step-dot" style="width:48px;height:48px;border-radius:50%;border:1px solid #161616;background:#F6F6F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">01</span><span style="flex:1;width:1px;background:#CDCDC8;margin-top:8px"></span></div><div style="padding-top:10px;max-width:560px"><p class="step-title" style="margin:0 0 6px;font-size:22px;font-weight:600">Konsultacja</p><p style="margin:0;font-size:15px;line-height:1.7;color:#6E6E6E">Bezpłatnie omawiamy inwestycję na podstawie rzutu i dokumentacji.</p></div></div><div class="step" style="display:flex;gap:32px;position:relative;padding-bottom:40px"><div style="flex:none;width:48px;display:flex;flex-direction:column;align-items:center"><span class="step-dot" style="width:48px;height:48px;border-radius:50%;border:1px solid #161616;background:#F6F6F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">02</span><span style="flex:1;width:1px;background:#CDCDC8;margin-top:8px"></span></div><div style="padding-top:10px;max-width:560px"><p class="step-title" style="margin:0 0 6px;font-size:22px;font-weight:600">Oferta i umowa</p><p style="margin:0;font-size:15px;line-height:1.7;color:#6E6E6E">Ustalamy zakres, harmonogram i opiekuna inwestycji.</p></div></div><div class="step" style="display:flex;gap:32px;position:relative;padding-bottom:40px"><div style="flex:none;width:48px;display:flex;flex-direction:column;align-items:center"><span class="step-dot" style="width:48px;height:48px;border-radius:50%;border:1px solid #161616;background:#F6F6F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">03</span><span style="flex:1;width:1px;background:#CDCDC8;margin-top:8px"></span></div><div style="padding-top:10px;max-width:560px"><p class="step-title" style="margin:0 0 6px;font-size:22px;font-weight:600">Projekt</p><p style="margin:0;font-size:15px;line-height:1.7;color:#6E6E6E">Koncepcja, wizualizacje, co najmniej dwie rundy poprawek, dokumentacja wykonawcza i kosztorys.</p></div></div><div class="step" style="display:flex;gap:32px;position:relative;padding-bottom:40px"><div style="flex:none;width:48px;display:flex;flex-direction:column;align-items:center"><span class="step-dot" style="width:48px;height:48px;border-radius:50%;border:1px solid #161616;background:#F6F6F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">04</span><span style="flex:1;width:1px;background:#CDCDC8;margin-top:8px"></span></div><div style="padding-top:10px;max-width:560px"><p class="step-title" style="margin:0 0 6px;font-size:22px;font-weight:600">Przygotowanie</p><p style="margin:0;font-size:15px;line-height:1.7;color:#6E6E6E">Zamówienia materiałów i wyposażenia, harmonogram prac i produkcji mebli.</p></div></div><div class="step" style="display:flex;gap:32px;position:relative;padding-bottom:40px"><div style="flex:none;width:48px;display:flex;flex-direction:column;align-items:center"><span class="step-dot" style="width:48px;height:48px;border-radius:50%;border:1px solid #161616;background:#F6F6F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">05</span><span style="flex:1;width:1px;background:#CDCDC8;margin-top:8px"></span></div><div style="padding-top:10px;max-width:560px"><p class="step-title" style="margin:0 0 6px;font-size:22px;font-weight:600">Realizacja</p><p style="margin:0;font-size:15px;line-height:1.7;color:#6E6E6E">Prace budowlane i wykończeniowe oraz montaż mebli pod naszym nadzorem.</p></div></div><div class="step" style="display:flex;gap:32px;position:relative;padding-bottom:0px"><div style="flex:none;width:48px;display:flex;flex-direction:column;align-items:center"><span class="step-dot" style="width:48px;height:48px;border-radius:50%;border:1px solid #161616;background:#F6F6F5;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">06</span></div><div style="padding-top:10px;max-width:560px"><p class="step-title" style="margin:0 0 6px;font-size:22px;font-weight:600">Odbiór</p><p style="margin:0;font-size:15px;line-height:1.7;color:#6E6E6E">Odbiory, usunięcie usterek, przekazanie gotowej inwestycji z gwarancją.</p></div></div></div>
+</section>
+
+<section style="background:#161616;color:#F6F6F5">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:96px 48px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div class="proj" style="flex:1 1 460px;min-width:0"><video controls="controls" playsinline="playsinline" preload="metadata" poster="/_blob/78e5a8d1260375f6bcf4d244df41d1ca" aria-label="Prezentacja procesu: od rysunków i modelu 3D do gotowej kliniki w Brzegu" style="display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#161616"><source src="/_blob/05cc3bd6b78ceead4fe8c27da6388a5f" type="video/mp4"></video></div>
+<div style="flex:1 1 400px;min-width:0">
+<span style="display:inline-block;background:#C28971;color:#161616;font-size:12px;padding:8px 12px">Realizacja w praktyce</span>
+<h2 style="margin:24px 0 0;font-weight:500;font-size:40px;line-height:1.1">Klinika medyczna <span class="serif">w Brzegu.</span></h2>
+<p style="margin:16px 0 0;font-size:13px;color:#A6A6A6">Placówka medyczna · Brzeg · [XX] m² · [rok]</p>
+<p style="margin:20px 0 0;font-size:15px;line-height:1.75;color:#A6A6A6">Na podstawie projektu architekta przygotowaliśmy dokumentację technologiczno-wykonawczą i wykonaliśmy całą zabudowę meblową. Inwestycję oddaliśmy dwa tygodnie przed terminem z umowy.</p>
+<a href="Realizacje.dc.html#case" class="ulink" style="display:inline-block;margin-top:28px;color:#F6F6F5;font-size:14px;border-bottom:1px solid #6E6E6E;padding-bottom:4px">Przeczytaj case study</a>
+</div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:112px 48px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px">
+<h2 style="margin:0;font-weight:500;font-size:44px;line-height:1.1">Masz już projekt <span class="serif">lub wykonawców?</span></h2>
+<p style="margin:0;max-width:420px;font-size:15px;line-height:1.7;color:#6E6E6E">Obie formy są równorzędne – wybór zależy od inwestycji i tego, ile chcesz zrobić sam.</p>
+</div>
+<p style="margin:0 0 20px;font-size:14px;color:#6E6E6E">Zaznacz w każdym wierszu, co bardziej pasuje do Twojej inwestycji.</p>
+<div style="overflow-x:auto">
+<div role="group" aria-label="Porównanie form współpracy" style="border-bottom:1px solid #CDCDC8">
+<div class="cmp-grid cmp-head"><div class="cmp-lbl-empty"></div><div style="padding:16px;background:#395058;color:#F6F6F5;font-size:15px;font-weight:600">Realizacja pod klucz</div><div style="padding:16px;font-size:15px;font-weight:600;border:1px solid #CDCDC8;border-bottom:0">Zarządzanie i nadzór</div></div>
+<sc-for list="{{ cmpRows }}" as="row" hint-placeholder-count="5">
+<div class="cmp-grid" style="border-top:1px solid #CDCDC8"><div class="cmp-lbl">{{ row.label }}</div><button type="button" class="opt {{ row.aCls }}" aria-pressed="{{ row.aPressed }}" onClick="{{ row.pickA }}"><span class="opt-dot" aria-hidden="true"></span><span>{{ row.a }}</span></button><button type="button" class="opt {{ row.bCls }}" aria-pressed="{{ row.bPressed }}" onClick="{{ row.pickB }}"><span class="opt-dot" aria-hidden="true"></span><span>{{ row.b }}</span></button></div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-top:28px">
+<p aria-live="polite" style="margin:0;font-size:14px;line-height:1.6;color:#6E6E6E;max-width:560px">{{ cmpStatus }}</p>
+<button type="button" class="btn btn-l cmp-cta" disabled="{{ ctaDisabled }}" onClick="{{ openModal }}" style="background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:15px;padding:18px 30px;cursor:pointer">Wyślij zgłoszenie i umów konsultację</button>
+</div>
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ backdropClick }}" style="position:fixed;inset:0;z-index:50;background:rgba(22,22,22,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="cmp-title" style="position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:#F6F6F5;padding:40px 40px 36px">
+<button type="button" onClick="{{ closeModal }}" aria-label="Zamknij" style="position:absolute;right:12px;top:8px;width:44px;height:44px;background:none;border:0;font-size:28px;line-height:1;color:#6E6E6E;cursor:pointer">×</button>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<p class="eyebrow" style="margin:0 0 14px;font-size:12px;letter-spacing:0.14em;color:#6E6E6E">TWÓJ WYBÓR</p>
+<h3 id="cmp-title" style="margin:0 0 8px;font-weight:500;font-size:30px;line-height:1.15">Wyślij zgłoszenie <span class="serif">i umów konsultację.</span></h3>
+<p style="margin:0 0 20px;font-size:14px;line-height:1.7;color:#5E5E5E">{{ cmpReco }}</p>
+<ul style="margin:0 0 28px;padding:0;list-style:none;font-size:14px;line-height:1.6;border-top:1px solid #CDCDC8">
+<sc-for list="{{ cmpChosen }}" as="ch" hint-placeholder-count="5">
+<li style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #CDCDC8"><span style="color:#6E6E6E">{{ ch.label }}</span><span style="font-weight:600;text-align:right">{{ ch.value }}</span></li>
+</sc-for>
+</ul>
+<form class="fm" noValidate="{{ true }}" onSubmit="{{ submitForm }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div style="grid-column:1/-1"><label for="cmp-imie">Imię i nazwisko *</label><input id="cmp-imie" name="imie" type="text" autocomplete="name"></div>
+<div><label for="cmp-tel">Telefon *</label><input id="cmp-tel" name="tel" type="tel" autocomplete="tel"></div>
+<div><label for="cmp-mail">E-mail *</label><input id="cmp-mail" name="mail" type="email" autocomplete="email"></div>
+<div style="grid-column:1/-1"><label for="cmp-miasto">Lokalizacja inwestycji</label><input id="cmp-miasto" name="miasto" type="text" placeholder="np. Opole"></div>
+<div style="grid-column:1/-1"><label for="cmp-opis">Krótko o inwestycji (opcjonalnie)</label><textarea id="cmp-opis" name="opis" rows="3"></textarea></div>
+<label style="grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.6;color:#5E5E5E;margin:0"><input type="checkbox" name="zgoda" style="width:16px;height:16px;margin:2px 0 0;flex:none;padding:0">Wyrażam zgodę na przetwarzanie moich danych w celu obsługi zapytania zgodnie z Polityką prywatności. *</label>
+<p role="alert" style="grid-column:1/-1;margin:0;font-size:13px;color:#A14B2E">{{ formErr }}</p>
+<button type="submit" class="btn btn-l" style="grid-column:1/-1;background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:15px;padding:18px 30px;cursor:pointer">Wyślij</button>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="padding:24px 0 8px">
+<p class="eyebrow" style="margin:0 0 14px;font-size:12px;letter-spacing:0.14em;color:#6E6E6E">DZIĘKUJEMY</p>
+<h3 style="margin:0 0 12px;font-weight:500;font-size:30px;line-height:1.15">Zgłoszenie <span class="serif" style="color:#C28971">wysłane.</span></h3>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#5E5E5E">Odezwiemy się w ciągu 1 dnia roboczego, żeby umówić bezpłatną konsultację.</p>
+<button type="button" onClick="{{ closeModal }}" class="btn btn-l" style="background:#161616;color:#F6F6F5;border:0;font:inherit;font-size:14px;padding:14px 24px;cursor:pointer">Zamknij</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section style="background:#EAEAE7">
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:112px 48px;display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 300px;min-width:0"><h2 style="margin:0;font-weight:500;font-size:44px;line-height:1.1">Zanim <span class="serif">zdecydujesz.</span></h2></div>
+<div style="flex:2 1 560px;min-width:0;border-bottom:1px solid #CDCDC8"><details open style="border-top:1px solid #CDCDC8;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:18px;font-weight:600">Dlaczego realizacja pod klucz kosztuje więcej niż sam projekt?<span class="plus" aria-hidden="true" style="flex:none;font-size:26px;font-weight:400;color:#C28971">+</span></summary><p style="margin:14px 0 0;max-width:760px;font-size:15px;line-height:1.75;color:#5E5E5E">Bo obejmuje pracę, którą przy zwykłej inwestycji wykonujesz sam: szukanie wykonawców, zamówienia, logistykę, pilnowanie terminów i jakości. Płacisz za to, że nie musisz tego robić, a ryzyko błędów i przestojów bierzemy na siebie.</p></details><details  style="border-top:1px solid #CDCDC8;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:18px;font-weight:600">Dlaczego realizacja trwa tyle, ile trwa?<span class="plus" aria-hidden="true" style="flex:none;font-size:26px;font-weight:400;color:#C28971">+</span></summary><p style="margin:14px 0 0;max-width:760px;font-size:15px;line-height:1.75;color:#5E5E5E">Czas wyznaczają technologia i dostawy: schnięcie wylewek i tynków, terminy producentów, kolejność prac. Planujemy je tak, żeby etapy się nakładały, a meble powstawały równolegle z wykończeniem. Skracanie czasu kosztem technologii kończy się poprawkami.</p></details><details  style="border-top:1px solid #CDCDC8;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:18px;font-weight:600">Czy realizujecie także prace budowlane?<span class="plus" aria-hidden="true" style="flex:none;font-size:26px;font-weight:400;color:#C28971">+</span></summary><p style="margin:14px 0 0;max-width:760px;font-size:15px;line-height:1.75;color:#5E5E5E">Tak. Prace budowlane, adaptacyjne i wykończeniowe są w zakresie naszych działań, także przy przebudowie i zmianie sposobu użytkowania obiektu.</p></details><details  style="border-top:1px solid #CDCDC8;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:18px;font-weight:600">Co, jeśli w trakcie coś pójdzie nie tak?<span class="plus" aria-hidden="true" style="flex:none;font-size:26px;font-weight:400;color:#C28971">+</span></summary><p style="margin:14px 0 0;max-width:760px;font-size:15px;line-height:1.75;color:#5E5E5E">Odpowiadamy za całość, więc problem rozwiązujemy my, a nie Ty między wykonawcami. Każdy etap jest odbierany, a po zakończeniu obowiązuje gwarancja: 2 lata dla inwestycji indywidualnych, rok dla komercyjnych.</p></details><details  style="border-top:1px solid #CDCDC8;padding:22px 0"><summary style="display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:18px;font-weight:600">Czy mogę zlecić tylko część prac?<span class="plus" aria-hidden="true" style="flex:none;font-size:26px;font-weight:400;color:#C28971">+</span></summary><p style="margin:14px 0 0;max-width:760px;font-size:15px;line-height:1.75;color:#5E5E5E">Tak. Możesz zamówić sam projekt, meble albo zarządzanie i nadzór nad inwestycją, którą realizujesz z własnymi wykonawcami.</p></details></div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:112px 48px;text-align:center">
+<h2 style="margin:0;font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.05">Opowiedz nam <span class="serif">o swojej inwestycji.</span></h2>
+<p style="margin:24px auto 0;max-width:560px;font-size:16px;line-height:1.75;color:#6E6E6E">Prześlij rzut lub dokumentację. Na bezpłatnej konsultacji powiemy, jak poprowadzimy Twoją inwestycję i jak może wyglądać harmonogram.</p>
+<a href="#formularz" class="btn btn-l" style="display:inline-block;margin-top:36px;background:#395058;color:#F6F6F5;font-size:15px;padding:18px 30px">Zgłoś inwestycję</a>
+</section>
+
+<footer id="formularz" style="background:#161616;color:#A6A6A6;font-size:13px;border-top:3px solid #395058">
+<div style="max-width:1280px;margin:0 auto;padding:96px 48px 56px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:72px">
+<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:36px">
+<img src="/_blob/94138a48287b5b2946d07d17b4bdeff2" alt="WUU.DESIGN" style="height:96px;width:auto;align-self:flex-start;display:block">
+<div><p style="margin:0 0 6px;font-size:12px;color:#C28971">Adres</p><p style="margin:0;line-height:1.8;color:#F6F6F5">WUU.DESIGN<br>ul. Marka Grechuty 6B/69<br>45-807 Opole</p></div>
+<div><p style="margin:0 0 6px;font-size:12px;color:#C28971">Kontakt</p><p style="margin:0;line-height:1.8"><a href="tel:+48780424519" style="color:#F6F6F5">+48 780 424 519</a><br><a href="mailto:info@wuu.design" style="color:#F6F6F5">info@wuu.design</a></p></div>
+<div><p style="margin:0 0 6px;font-size:12px;color:#C28971">Obszar działania</p><p style="margin:0;line-height:1.8">Opolskie · Śląskie · Dolnośląskie<br>NIP 754 259 12 77</p></div>
+</div>
+<sc-if value="{{ ftNotSent }}" hint-placeholder-val="{{ true }}"><form class="f" noValidate="{{ true }}" onSubmit="{{ ftSubmit }}" style="flex:2 1 560px;min-width:0">
+<h2 style="margin:0 0 8px;font-weight:500;font-size:40px;line-height:1.1;color:#F6F6F5">Zgłoś <span class="serif" style="color:#C28971">inwestycję.</span></h2>
+<p style="margin:0 0 32px;font-size:14px;line-height:1.7;max-width:560px">Opisz inwestycję i dołącz rzut lub dokumentację. Odezwiemy się w ciągu 1 dnia roboczego, żeby umówić bezpłatną konsultację.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+<div><label for="f-rodzaj">Rodzaj inwestycji</label><select id="f-rodzaj"><option>Dom</option><option>Mieszkanie</option><option>Lokal komercyjny</option><option>Inne</option></select></div>
+<div><label for="f-usluga">Czego potrzebujesz?</label><select id="f-usluga"><option>Realizacja pod klucz</option><option>Projekt wnętrz</option><option>Meble na wymiar</option><option>Zarządzanie i nadzór</option><option>Projekt architektoniczny</option></select></div>
+<div><label for="f-miasto">Lokalizacja inwestycji</label><input id="f-miasto" type="text" placeholder="Opole"></div>
+<div><label for="f-pow">Powierzchnia</label><select id="f-pow"><option>[przedziały do ustalenia]</option></select></div>
+<div><label for="f-budzet">Przewidywany budżet</label><select id="f-budzet"><option>[przedziały do ustalenia]</option></select></div>
+<div><label for="f-etap">Etap inwestycji</label><select id="f-etap"><option>Działka</option><option>Projekt budowlany</option><option>Stan surowy</option><option>Stan deweloperski</option><option>Remont</option><option>Przebudowa lub zmiana funkcji budynku</option></select></div>
+<div><label for="f-termin">Planowany termin rozpoczęcia</label><select id="f-termin"><option>Do 3 miesięcy</option><option>3–6 miesięcy</option><option>6–12 miesięcy</option><option>Później</option></select></div>
+<div><label for="f-plik">Rzut lub dokumentacja</label><input id="f-plik" type="file"></div>
+<div style="grid-column:1/-1"><label for="f-opis">Opisz krótko swoją inwestycję (opcjonalnie)</label><textarea id="f-opis" rows="4"></textarea></div>
+<div><label for="f-imie">Imię i nazwisko</label><input id="f-imie" name="imie" type="text" autocomplete="name"></div>
+<div><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+<div><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" autocomplete="email"></div>
+</div>
+<p role="alert" style="margin:20px 0 0;font-size:13px;color:#E0A48C">{{ ftErr }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:20px">
+<label style="display:flex;gap:10px;align-items:flex-start;max-width:520px;margin:0;font-size:12px;line-height:1.6"><input type="checkbox" name="zgoda" style="width:16px;height:16px;margin:2px 0 0;flex:none;padding:0">Wyrażam zgodę na przetwarzanie moich danych w celu obsługi zapytania zgodnie z Polityką prywatności.</label>
+<button type="submit" class="btn btn-l" style="background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:15px;padding:18px 30px;cursor:pointer">Wyślij zgłoszenie</button>
+</div>
+</form></sc-if><sc-if value="{{ ftSent }}" hint-placeholder-val="{{ false }}"><div role="status" style="flex:2 1 560px;min-width:0;padding:8px 0">
+<p class="eyebrow" style="margin:0 0 16px;font-size:12px;letter-spacing:0.14em;color:#C28971">DZIĘKUJEMY</p>
+<h2 style="margin:0 0 16px;font-weight:500;font-size:40px;line-height:1.1;color:#F6F6F5">Zgłoszenie <span class="serif" style="color:#C28971">wysłane.</span></h2>
+<p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#A6A6A6;max-width:520px">Odezwiemy się w ciągu 1 dnia roboczego, żeby umówić bezpłatną konsultację.</p>
+<button type="button" onClick="{{ ftReset }}" class="btn btn-l" style="background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:14px;padding:14px 24px;cursor:pointer">Wyślij kolejne zgłoszenie</button>
+</div></sc-if>
+</div>
+<div style="max-width:1280px;margin:0 auto;padding:24px 48px 40px;box-sizing:border-box;border-top:1px solid #333333;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:12px">
+<span>© 2026 WUU.DESIGN</span><a href="#start" style="color:#A6A6A6">Polityka prywatności</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7500}}'>
+class Component extends DCLogic {
+componentDidMount() {
+const row=document.querySelector('.bn-row');
+if(row){const seen=()=>{if(!(this.state||{}).bnSeen)this.setState({bnSeen:true})};if('IntersectionObserver' in window){this._bnIo=new IntersectionObserver((es)=>{if(es.some(x=>x.isIntersecting)){seen();this._bnIo.disconnect()}},{threshold:0.4});this._bnIo.observe(row)}else seen();}
+const coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+if (!coarse) return;
+const steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+if (!steps.length) return;
+const setActive = (el) => { steps.forEach((s) => s.classList.toggle('is-active', s === el)); };
+this._update = () => {
+if (this._raf) return;
+this._raf = requestAnimationFrame(() => {
+this._raf = 0;
+const mid = window.innerHeight / 2;
+let best = null, bestD = Infinity;
+steps.forEach((s) => {
+const r = s.getBoundingClientRect();
+if (r.bottom < 0 || r.top > window.innerHeight) return;
+const d = mid >= r.top && mid <= r.bottom ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+if (d < bestD) { bestD = d; best = s; }
+});
+if (best && bestD < window.innerHeight / 4) setActive(best); else setActive(null);
+});
+};
+this._tap = (e) => setActive(e.currentTarget);
+steps.forEach((s) => s.addEventListener('touchstart', this._tap, { passive: true }));
+this._steps = steps;
+window.addEventListener('scroll', this._update, { passive: true, capture: true });
+window.addEventListener('resize', this._update);
+this._update();
+}
+componentDidUpdate() {
+if(!(this.state||{}).modalOpen||window.innerHeight<1400)return;
+const dlg=document.querySelector('[role=dialog][aria-labelledby=cmp-title]')||document.querySelector('[role=dialog]');const ov=dlg&&dlg.parentElement;const cta=document.querySelector('.cmp-cta');
+if(!ov||!cta||ov.dataset.pinned)return;ov.dataset.pinned='1';
+ov.style.position='absolute';ov.style.height=document.documentElement.scrollHeight+'px';ov.style.alignItems='flex-start';
+ov.style.paddingTop=Math.max(16,cta.getBoundingClientRect().top+window.scrollY-520)+'px';
+}
+componentWillUnmount() {
+if(this._bnIo)this._bnIo.disconnect();
+if (this._update) { window.removeEventListener('scroll', this._update, { capture: true }); window.removeEventListener('resize', this._update); }
+if (this._steps) this._steps.forEach((s) => s.removeEventListener('touchstart', this._tap));
+if (this._raf) cancelAnimationFrame(this._raf);
+}
+renderVals() {
+return Object.assign(this._rv0(),this._ftVals());
+}
+_ftVals() {
+const st=this.state||{};
+return {ftNotSent:!st.ftSent,ftSent:!!st.ftSent,ftErr:st.ftErr||'',
+ftSubmit:(e)=>{e.preventDefault();const el=e.currentTarget.elements;const v=k=>((el[k]&&el[k].value)||'').trim();
+if(!v('imie')||!v('tel')||!v('mail')){this.setState({ftErr:'Uzupełnij imię i nazwisko, telefon i e-mail.'});return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))){this.setState({ftErr:'Sprawdź adres e-mail.'});return}
+if(!el.zgoda||!el.zgoda.checked){this.setState({ftErr:'Zaznacz zgodę na przetwarzanie danych.'});return}
+this.setState({ftSent:true,ftErr:''})},
+ftReset:()=>this.setState({ftSent:false,ftErr:''})};
+}
+_rv0() {
+const R=[['Projekt','Nasz','Twój'],['Wykonawcy','Nasi','Twoi'],['Umowy z wykonawcami','Zawieramy my','Zawierasz Ty'],['Odpowiedzialność za wykonanie','WUU','Wykonawcy, pod naszym nadzorem'],['Dla kogo','Chcesz dostać gotową inwestycję','Masz ekipy lub chcesz zachować bezpośredni wpływ na koszty']];
+const st=this.state||{};const sel=st.sel||{};
+const pick=(i,c)=>()=>{const n=Object.assign({},(this.state||{}).sel||{});n[i]=c;this.setState({sel:n})};
+const cmpRows=R.map((r,i)=>({label:r[0],a:r[1],b:r[2],aCls:sel[i]==='a'?'is-sel':'',bCls:sel[i]==='b'?'is-sel':'',aPressed:sel[i]==='a'?'true':'false',bPressed:sel[i]==='b'?'true':'false',pickA:pick(i,'a'),pickB:pick(i,'b')}));
+let a=0,b=0;Object.keys(sel).forEach(k=>{sel[k]==='a'?a++:b++});const n=a+b,N=R.length;
+const A='Realizacja pod klucz',B='Zarządzanie i nadzór';
+const cmpStatus=n<N?('Wybrano '+n+' z '+N+'.'):(a===b?'Wynik remisowy – omówimy go na konsultacji.':('Bliżej Ci do: '+(a>b?A:B)+' ('+Math.max(a,b)+' z '+N+').'));
+const cmpReco=a===b?'Twoje odpowiedzi rozkładają się po równo – dobierzemy formę współpracy na konsultacji.':('Twoje odpowiedzi wskazują na: '+(a>b?A:B)+'. Potwierdzimy to na bezpłatnej konsultacji.');
+const cmpChosen=R.map((r,i)=>({label:r[0],value:sel[i]==='a'?r[1]:(sel[i]==='b'?r[2]:'–')}));
+const close=()=>this.setState({modalOpen:false,sent:false,formErr:''});
+const ba=st.bn!=null?st.bn:0;const bv={bnSeen:st.bnSeen?'is-seen':''};for(let k=0;k<6;k++){bv['bn'+k]=k===ba?'is-on':'';bv['bnx'+k]=k===ba?'true':'false';bv['bnGo'+k]=()=>{if((this.state||{}).bn!==k)this.setState({bn:k})};}
+return Object.assign(bv,{
+cmpRows,cmpStatus,cmpReco,cmpChosen,
+ctaDisabled:n<N,
+modalOpen:!!st.modalOpen,notSent:!st.sent,sent:!!st.sent,formErr:st.formErr||'',
+openModal:()=>{if(n<N)return;this.setState({modalOpen:true,sent:false,formErr:''})},
+closeModal:close,
+backdropClick:(e)=>{if(e.target===e.currentTarget)close()},
+submitForm:(e)=>{e.preventDefault();const el=e.currentTarget.elements;const v=k=>((el[k]&&el[k].value)||'').trim();
+if(!v('imie')||!v('tel')||!v('mail')){this.setState({formErr:'Uzupełnij imię i nazwisko, telefon i e-mail.'});return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))){this.setState({formErr:'Sprawdź adres e-mail.'});return}
+if(!el.zgoda.checked){this.setState({formErr:'Zaznacz zgodę na przetwarzanie danych.'});return}
+this.setState({sent:true,formErr:''})}
+});
+}
+}
+</script>
+</body>
+</html>
