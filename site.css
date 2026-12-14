@@ -1,0 +1,12 @@
+/* element ukryty ma zostać ukryty mimo stylów w atrybucie style */
+[hidden]{display:none!important}
+
+/* Poprawki tylko dla telefonów: żeby nic nie wystawało w bok */
+@media (max-width:700px){
+  [style*="aspect-ratio:3 / 1"]{width:100%}
+  [style*="grid-column:span 2"]{grid-column:auto!important;grid-row:auto!important}
+  [style*="minmax(380px"]{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:480px){
+  h2{font-size:36px!important}
+}
