@@ -178,7 +178,7 @@
       var error = '';
       if (!v('imie') || !v('tel') || !v('mail')) error = 'Uzupełnij imię i nazwisko, telefon i e-mail.';
       else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))) error = 'Sprawdź adres e-mail.';
-      else if (!f('zgoda').checked) error = 'Zaznacz zgodę na przetwarzanie danych.';
+      else if (!f('zgoda').checked) error = 'Zaznacz, że zapoznałeś(-aś) się z Polityką prywatności.';
       text(errName, error);
       if (error) { e.preventDefault(); return; }
       // po wysłaniu FormSubmit wraca na tę samą stronę
