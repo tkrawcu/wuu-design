@@ -13,6 +13,7 @@ Strona internetowa: **https://tkrawcu.github.io/wuu-design/**
 | `realizacje.html` | Realizacje |
 | `proces.html` | Proces |
 | `kontakt.html` | Kontakt |
+| `polityka-prywatnosci.html` | Polityka prywatności (do uzupełnienia: `[pełna nazwa firmy]`) |
 
 * **Teksty**: otwórz plik, znajdź tekst (Ctrl+F), popraw i zapisz.
 * **Zdjęcia i filmy**: są w folderze `assets/`. Żeby podmienić zdjęcie, wgraj nowy plik

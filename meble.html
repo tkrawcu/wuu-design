@@ -144,8 +144,8 @@ a{color:#161616;text-decoration:none}a:hover{color:#6E6E6E}
 <div><label for="f-rodzaj">Rodzaj inwestycji</label><select name="Rodzaj inwestycji" id="f-rodzaj"><option>Dom</option><option>Mieszkanie</option><option>Lokal komercyjny</option><option>Inne</option></select></div>
 <div><label for="f-usluga">Czego potrzebujesz?</label><select name="Usługa" id="f-usluga"><option>Realizacja pod klucz</option><option>Projekt wnętrz</option><option>Meble na wymiar</option><option>Zarządzanie i nadzór</option><option>Projekt architektoniczny</option></select></div>
 <div><label for="f-miasto">Lokalizacja inwestycji</label><input name="Lokalizacja" id="f-miasto" type="text" placeholder="Opole"></div>
-<div><label for="f-pow">Powierzchnia</label><select name="Powierzchnia" id="f-pow"><option>[przedziały do ustalenia]</option></select></div>
-<div><label for="f-budzet">Przewidywany budżet</label><select name="Budżet" id="f-budzet"><option>[przedziały do ustalenia]</option></select></div>
+<div><label for="f-pow">Powierzchnia</label><select name="Powierzchnia" id="f-pow"><option value="">Wybierz</option><option>do 50 m²</option><option>50–100 m²</option><option>100–200 m²</option><option>powyżej 200 m²</option></select></div>
+<div><label for="f-budzet">Przewidywany budżet</label><select name="Budżet" id="f-budzet"><option value="">Wybierz</option><option>do 100 000 zł</option><option>100 000 – 250 000 zł</option><option>250 000 – 500 000 zł</option><option>powyżej 500 000 zł</option></select></div>
 <div><label for="f-etap">Etap inwestycji</label><select name="Etap inwestycji" id="f-etap"><option>Działka</option><option>Projekt budowlany</option><option>Stan surowy</option><option>Stan deweloperski</option><option>Remont</option><option>Przebudowa lub zmiana funkcji budynku</option></select></div>
 <div><label for="f-termin">Planowany termin rozpoczęcia</label><select name="Termin rozpoczęcia" id="f-termin"><option>Do 3 miesięcy</option><option>3–6 miesięcy</option><option>6–12 miesięcy</option><option>Później</option></select></div>
 <div><label for="f-plik">Rzut lub dokumentacja</label><input name="attachment" id="f-plik" type="file"></div>
@@ -156,7 +156,7 @@ a{color:#161616;text-decoration:none}a:hover{color:#6E6E6E}
 </div>
 <p role="alert" style="margin:20px 0 0;font-size:13px;color:#E0A48C" data-text="ftErr"></p>
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:20px">
-<label style="display:flex;gap:10px;align-items:flex-start;max-width:520px;margin:0;font-size:12px;line-height:1.6"><input name="Zgoda RODO" data-f="zgoda" type="checkbox" style="width:16px;height:16px;margin:2px 0 0;flex:none;padding:0">Wyrażam zgodę na przetwarzanie moich danych w celu obsługi zapytania zgodnie z Polityką prywatności.</label>
+<label style="display:flex;gap:10px;align-items:flex-start;max-width:520px;margin:0;font-size:12px;line-height:1.6"><input name="Zapoznanie z Polityką prywatności" data-f="zgoda" type="checkbox" style="width:16px;height:16px;margin:2px 0 0;flex:none;padding:0"><span>Zapoznałem(-am) się z <a href="polityka-prywatnosci.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Polityką prywatności</a> i wiem, że moje dane zostaną wykorzystane do odpowiedzi na zapytanie.</span></label>
 <button type="submit" class="btn btn-l" style="background:#395058;color:#F6F6F5;border:0;font:inherit;font-size:15px;padding:18px 30px;cursor:pointer">Wyślij zgłoszenie</button>
 </div>
 </form><div data-if="ftSent" hidden role="status" style="flex:2 1 560px;min-width:0;padding:8px 0">
@@ -167,7 +167,7 @@ a{color:#161616;text-decoration:none}a:hover{color:#6E6E6E}
 </div>
 </div>
 <div style="max-width:1280px;margin:0 auto;padding:24px 48px 40px;box-sizing:border-box;border-top:1px solid #333333;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:12px">
-<span>© 2026 WUU.DESIGN</span><a href="#start" style="color:#A6A6A6">Polityka prywatności</a>
+<span>© 2026 WUU.DESIGN</span><a href="polityka-prywatnosci.html" style="color:#A6A6A6">Polityka prywatności</a>
 </div>
 </footer>
 </div>
