@@ -10,6 +10,28 @@
     if (aria && el.hasAttribute(aria)) el.setAttribute(aria, on ? 'true' : 'false');
   };
 
+  // Dane do uzupełnienia (dane-strony.js): puste wartości ukrywają cały fragment
+  var dane = window.WUU_DANE || {};
+  var get = function (path) {
+    var v = path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, dane);
+    return v == null ? '' : String(v).trim();
+  };
+  $$('[data-szablon]').forEach(function (el) {
+    var parts = el.dataset.szablon.split('|').map(function (part) {
+      var ok = true;
+      var out = part.replace(/\{([^}]+)\}/g, function (_, key) { var v = get(key); if (!v) ok = false; return v; });
+      return ok ? out : '';
+    }).filter(Boolean);
+    if (!parts.length) { el.hidden = true; return; }
+    el.textContent = (el.dataset.przed || '') + parts.join(el.dataset.sep || ' · ') + (el.dataset.po || '');
+    el.hidden = false;
+  });
+  $$('[data-dane]').forEach(function (el) {
+    var v = get(el.dataset.dane);
+    el.textContent = v ? v + (el.dataset.po || '') : '';
+  });
+  $$('[data-dane-gdy]').forEach(function (el) { el.hidden = !get(el.dataset.daneGdy); });
+
   // Slajdy na górze strony głównej
   var slides = $$('.hs-img'), dots = $$('.hb'), hero = 0, timer;
   var captions = ['Dom jednorodzinny, Lędziny · Salon z jadalnią', 'Dom jednorodzinny, Lędziny · Kuchnia na wymiar',
@@ -94,7 +116,7 @@
       li.lastElementChild.textContent = chosen || '–';
       summary.push(li.firstElementChild.textContent + ': ' + (chosen || '–'));
     });
-    var hidden = $('input[name="Odpowiedzi z porównania"]');
+    var hidden = $('input[name="odpowiedzi"]');
     if (hidden) hidden.value = summary.join('; ');
     var cta = $('.cmp-cta');
     if (cta) cta.disabled = n < N;
@@ -169,31 +191,65 @@
     update();
   }
 
-  // Formularze: sprawdzenie pól, potem wysyłka przez FormSubmit na info@wuu.design
+  // Formularze: sprawdzenie pól, potem wysyłka do wyslij.php (e-mail na info@wuu.design).
+  // Sukces pokazujemy tylko wtedy, gdy serwer odpowie, że przyjął wiadomość.
+  var CONTACT = 'Zadzwoń: +48 780 424 519 lub napisz: info@wuu.design.';
+  var MAX_FILE = 5 * 1024 * 1024;
+  var isPreview = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   $$('form[data-form]').forEach(function (form) {
     var errName = form.dataset.form === 'cmp' ? 'formErr' : 'ftErr';
+    var button = form.querySelector('button[type="submit"]');
+    var label = button ? button.textContent : '';
+    var busy = false;
+    var done = function (error) {
+      busy = false;
+      if (button) { button.disabled = false; button.textContent = label; }
+      text(errName, error || '');
+    };
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
       var f = function (k) { return form.querySelector('[data-f="' + k + '"]'); };
       var v = function (k) { return f(k).value.trim(); };
       var error = '';
+      var file = form.querySelector('input[type="file"]');
       if (!v('imie') || !v('tel') || !v('mail')) error = 'Uzupełnij imię i nazwisko, telefon i e-mail.';
       else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))) error = 'Sprawdź adres e-mail.';
       else if (!f('zgoda').checked) error = 'Zaznacz, że zapoznałeś(-aś) się z Polityką prywatności.';
+      else if (file && file.files[0] && file.files[0].size > MAX_FILE) error = 'Plik jest za duży (limit 5 MB).';
       text(errName, error);
-      if (error) { e.preventDefault(); return; }
-      // po wysłaniu FormSubmit wraca na tę samą stronę
-      form.querySelector('[name="_next"]').value =
-        location.origin + location.pathname + '?wyslano=' + form.dataset.form;
+      if (error) return;
+      busy = true;
+      text(errName, '');
+      if (button) { button.disabled = true; button.textContent = 'Wysyłanie…'; }
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var t = ctrl && setTimeout(function () { ctrl.abort(); }, 45000);
+      fetch(form.getAttribute('action'), {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        credentials: 'same-origin', signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().then(function (j) { return { res: res, json: j }; }, function () { return { res: res, json: null }; });
+      }).then(function (r) {
+        clearTimeout(t);
+        if (r.json && r.json.ok === true && r.res.ok) {
+          done();
+          if (form.dataset.form === 'cmp') { show('notSent', false); show('sent', true); }
+          else {
+            show('ftNotSent', false); show('ftSent', true);
+            $('[data-if="ftSent"]').scrollIntoView({ block: 'center' });
+            form.reset();
+          }
+        } else if (r.json && r.json.ok === false && r.json.error) {
+          done(r.json.error);
+        } else if (isPreview) {
+          done('To jest podgląd strony: wysyłka formularza działa dopiero na wuu.design. Zgłoszenie NIE zostało wysłane. ' + CONTACT);
+        } else {
+          done('Nie udało się wysłać zgłoszenia. ' + CONTACT);
+        }
+      }).catch(function () {
+        clearTimeout(t);
+        done((isPreview ? 'Nie udało się połączyć z formularzem (podgląd strony). ' : 'Nie udało się wysłać zgłoszenia. ') + CONTACT);
+      });
     });
   });
-
-  // Powrót po wysłaniu: pokaż podziękowanie
-  var sent = new URLSearchParams(location.search).get('wyslano');
-  if (sent === 'main' && $('[data-if="ftSent"]')) {
-    show('ftNotSent', false); show('ftSent', true);
-    $('[data-if="ftSent"]').scrollIntoView({ block: 'center' });
-  } else if (sent === 'cmp' && $('[data-if="modalOpen"]')) {
-    show('modalOpen', true); show('notSent', false); show('sent', true);
-  }
-  if (sent) history.replaceState(null, '', location.pathname);
 })();
