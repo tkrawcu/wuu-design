@@ -1,0 +1,21 @@
+# Nowa strona WUU.DESIGN (od 16.12.2026). Stara strona byla na WordPressie.
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+<Files ".user.ini">
+  Require all denied
+</Files>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+# Adresy starej strony prowadza do odpowiednikow na nowej
+RewriteRule ^(o-nas|obszary-dzialania)/?$ /index.html [R=301,L]
+RewriteRule ^kontakt/?$ /kontakt.html [R=301,L]
+RewriteRule ^meble-na-wymiar/?$ /meble.html [R=301,L]
+RewriteRule ^projektowanie-wnetrz/?$ /wnetrza.html [R=301,L]
+RewriteRule ^inwestycje-pod-klucz/?$ /pod-klucz.html [R=301,L]
+RewriteRule ^(architektura-budynkow|konsultacje-i-nadzor-nad-projektem)/?$ /index.html [R=301,L]
+RewriteRule ^polityka-prywatnosci/?$ /polityka-prywatnosci.html [R=301,L]
+# Stary WordPress jest wylaczony
+RewriteRule ^(wp|wp-admin|wp-json)(/.*)?$ - [G,L]
+</IfModule>

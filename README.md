@@ -24,7 +24,9 @@ Strona internetowa: **https://tkrawcu.github.io/wuu-design/**
 * `site.js` to zachowanie strony (slajdy, zakładki, filtry, formularze), `site.css`
   to poprawki dla telefonów. Główne style są na początku każdego pliku `.html`.
 
-Po scaleniu zmian do gałęzi `main` strona publikuje się sama (zwykle w 1–2 minuty).
+Po scaleniu zmian do gałęzi `main` automatycznie aktualizuje się tylko podgląd GitHub Pages (zwykle w 1–2 minuty).
+
+**Strona działa na https://wuu.design** (hosting IQhost, wgrana ręcznie 16.12.2026 z commita a56c8ce). Zmiany z repo trafiają tam osobno, po zgodzie właściciela, według listy w `HOSTING.md`. Pliki `hosting/.htaccess` i `hosting/.user.ini` wgrywa się do katalogu głównego strony na serwerze (folder `cgi-bin` zostaje). Każda podstrona ma `rel="canonical"` na adres wuu.design, żeby podgląd nie konkurował z główną stroną w wyszukiwarkach.
 
 ## Formularze
 
