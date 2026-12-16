@@ -67,7 +67,7 @@
   }
 
   // Filtry realizacji
-  var categories = [[1, 3, 5], [1, 4], [2, 4], [1], [2, 5], [1, 4]];
+  var categories = [[1, 3, 5], [1, 4], [2, 4], [1], [1, 4]];
   function setFilter(f) {
     $$('[data-act^="flt:"]').forEach(function (b, k) { mark(b, k === f, 'aria-pressed'); });
     var shown = 0;
@@ -77,7 +77,25 @@
       if (on) shown++;
     });
     show('noneShown', shown === 0);
+    layoutGrid();
   }
+
+  // Siatka realizacji: równe rzędy bez dziur przy każdym filtrze i szerokości ekranu
+  function layoutGrid() {
+    var tiles = $$('[data-if^="show"]');
+    if (!tiles.length) return;
+    var grid = tiles[0].parentElement;
+    var vis = tiles.filter(function (t) { return !t.hidden; });
+    var gap = 24, cols = Math.max(1, Math.floor((grid.clientWidth + gap) / (300 + gap)));
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+    var all = $$('[data-act="flt:0"]').some(function (b) { return b.classList.contains('is-on'); });
+    var spans = vis.map(function (t, k) { return all && k === 0 && cols > 1 ? 2 : 1; });
+    var cells = spans.reduce(function (a, b) { return a + b; }, 0), rest = cells % cols;
+    if (rest && spans.length) spans[spans.length - 1] += cols - rest;
+    vis.forEach(function (t, k) { t.style.gridColumn = 'span ' + spans[k]; t.style.gridRow = 'auto'; });
+  }
+  window.addEventListener('resize', layoutGrid);
+  layoutGrid();
 
   // Zalety pod klucz
   function setBn(i) { $$('[data-act^="bn:"]').forEach(function (b, k) { mark(b, k === i, 'aria-expanded'); }); }
