@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Zbierz pliki strony
-        run: mkdir _site && cp -r *.html site.css site.js assets _site/
+        run: mkdir _site && cp -r *.html site.css site.js dane-strony.js assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -20,6 +20,7 @@ Strona internetowa: **https://tkrawcu.github.io/wuu-design/**
   pod tą samą nazwą albo zmień nazwę w pliku `.html`.
 * **Nagłówek, stopka i formularz** powtarzają się na podstronach, więc zmianę trzeba
   wprowadzić w każdym pliku.
+* `dane-strony.js` to dane do uzupełnienia, `wyslij.php` to obsługa formularzy.
 * `site.js` to zachowanie strony (slajdy, zakładki, filtry, formularze), `site.css`
   to poprawki dla telefonów. Główne style są na początku każdego pliku `.html`.
 
@@ -27,10 +28,15 @@ Po scaleniu zmian do gałęzi `main` strona publikuje się sama (zwykle w 1–2 
 
 ## Formularze
 
-Zgłoszenia trafiają na **info@wuu.design** przez darmową usługę
-[FormSubmit](https://formsubmit.co). Pierwsze wysłane zgłoszenie uruchamia mail
-aktywacyjny na tę skrzynkę. Trzeba w nim kliknąć link potwierdzający, inaczej
-kolejne zgłoszenia nie będą dochodzić.
+Zgłoszenia wysyła własny skrypt `wyslij.php` (PHP 8.2 na hostingu IQhost) na
+**info@wuu.design**. Działa tylko na wuu.design. W podglądzie GitHub Pages formularz
+pokazuje komunikat, że wysyłka działa dopiero na wuu.design (nic nie jest wysyłane).
+Lista plików do wgrania na hosting: `HOSTING.md`. Test skryptu: `testy/test-formularz.php`.
+
+## Dane do uzupełnienia (powierzchnie, lata, zakresy, terminy, opinia)
+
+Wpisz je w pliku `dane-strony.js`. Puste pole nic nie pokazuje na stronie, a po wpisaniu
+wartości pojawia się samo, na wszystkich podstronach.
 
 ## Podgląd na komputerze
 
