@@ -41,6 +41,8 @@ $sent = []; [$st] = $run($srv, ['imie' => "Jan\r\nBcc: x@y.pl"] + $post);
 check('imię z CRLF nie trafia do nagłówków', $st === 200 && !str_contains($sent[0]['h'], 'Bcc') && !str_contains($sent[0]['s'], 'Bcc'));
 
 // walidacja
+$sent = []; [$st] = $run($srv, ['etap' => 'Zakup działki'] + $post); check('etap Zakup działki przechodzi i trafia do maila', $st === 200 && str_contains(base64_decode(str_replace("\r\n", '', $sent[0]['b'])), 'Etap inwestycji: Zakup działki'));
+[$st] = $run($srv, ['etap' => 'Działka'] + $post); check('stara wartość Działka odrzucona', $st === 400);
 [$st] = $run($srv, ['imie' => ''] + $post); check('brak imienia', $st === 400);
 [$st] = $run($srv, ['telefon' => 'abc'] + $post); check('zły telefon', $st === 400);
 [$st] = $run($srv, ['zgoda' => ''] + $post); check('brak potwierdzenia', $st === 400);
