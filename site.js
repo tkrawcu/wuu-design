@@ -66,6 +66,89 @@
     text('csLabel', csLabels[cs]);
   }
 
+  // Powiększanie zdjęć z galerii case study (okno na stronie, bez bibliotek)
+  var lbImgs = $$('[data-if^="cs"] img');
+  if (lbImgs.length) {
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Powiększone zdjęcie');
+    lb.innerHTML = '<div class="lb-bar"><span class="lb-count" aria-live="polite"></span>' +
+      '<button type="button" class="lb-btn lb-close" aria-label="Zamknij powiększenie">&times;</button></div>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Poprzednie zdjęcie">&#8249;</button>' +
+      '<figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Następne zdjęcie">&#8250;</button>';
+    document.body.appendChild(lb);
+    var lbImg = $('img', lb), lbCap = $('figcaption', lb), lbCount = $('.lb-count', lb);
+    var lbBtns = [$('.lb-close', lb), $('.lb-prev', lb), $('.lb-next', lb)];
+    var lbIndex = 0, lbOpener = null;
+    var lbOpeners = lbImgs.map(function (img, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lb-open';
+      b.setAttribute('aria-label', 'Powiększ zdjęcie: ' + img.alt);
+      img.parentNode.insertBefore(b, img);
+      b.appendChild(img);
+      b.addEventListener('click', function () { lbShow(k, b); });
+      return b;
+    });
+    var lbSet = function (i) {
+      var n = lbImgs.length;
+      lbIndex = (i + n) % n;
+      var src = lbImgs[lbIndex];
+      lbImg.src = src.currentSrc || src.src;
+      lbImg.alt = src.alt;
+      lbCap.textContent = src.alt;
+      lbCount.textContent = (lbIndex + 1) + ' / ' + n;
+      [1, -1].forEach(function (d) { new Image().src = lbImgs[(lbIndex + d + n) % n].src; });
+    };
+    var lbShow = function (i, opener) {
+      lbOpener = opener;
+      lbSet(i);
+      var sb = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      if (sb > 0) document.body.style.paddingRight = sb + 'px';
+      lb.hidden = false;
+      $('.lb-close', lb).focus();
+    };
+    var lbClose = function () {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      if (lbOpener) lbOpener.focus();
+    };
+    $('.lb-close', lb).addEventListener('click', lbClose);
+    $('.lb-prev', lb).addEventListener('click', function () { lbSet(lbIndex - 1); });
+    $('.lb-next', lb).addEventListener('click', function () { lbSet(lbIndex + 1); });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target.classList.contains('lb-bar')) lbClose();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); lbClose(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); lbSet(lbIndex - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); lbSet(lbIndex + 1); }
+      else if (e.key === 'Tab') {   // fokus zostaje w oknie
+        var first = lbBtns[0], last = lbBtns[lbBtns.length - 1], now = document.activeElement;
+        if (e.shiftKey && now === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && now === last) { e.preventDefault(); first.focus(); }
+        else if (lbBtns.indexOf(now) < 0) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var lbX = null, lbY = null;
+    lb.addEventListener('touchstart', function (e) {
+      lbX = e.touches[0].clientX; lbY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (lbX === null) return;
+      var dx = e.changedTouches[0].clientX - lbX, dy = e.changedTouches[0].clientY - lbY;
+      lbX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbSet(lbIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   // Filtry realizacji
   var categories = [[1, 3, 5], [1, 4], [2, 4], [1], [1, 4]];
   function setFilter(f) {
