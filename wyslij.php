@@ -29,7 +29,7 @@ function wuu_lists(): array
         'potrzeby' => ['Realizacja pod klucz', 'Projekt wnętrz', 'Meble na wymiar', 'Zarządzanie i nadzór', 'Projekt architektoniczny'],
         'powierzchnia' => ['do 50 m²', '50–100 m²', '100–200 m²', 'powyżej 200 m²'],
         'budzet' => ['do 100 000 zł', '100 000 – 250 000 zł', '250 000 – 500 000 zł', 'powyżej 500 000 zł'],
-        'etap' => ['Działka', 'Projekt budowlany', 'Stan surowy', 'Stan deweloperski', 'Remont', 'Przebudowa lub zmiana funkcji budynku'],
+        'etap' => ['Zakup działki', 'Projekt budowlany', 'Stan surowy', 'Stan deweloperski', 'Remont', 'Przebudowa lub zmiana funkcji budynku'],
         'termin' => ['Do 3 miesięcy', '3–6 miesięcy', '6–12 miesięcy', 'Później'],
     ];
 }
