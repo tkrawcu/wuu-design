@@ -18,8 +18,6 @@ window.WUU_DANE = {
   apartament: { pow: "" },
   // Mieszkanie, Warszawa (Realizacje)
   warszawa:   { pow: "", rok: "" },
-  // Siłownia (Realizacje): miasto, powierzchnia, rok
-  silownia:   { miasto: "", pow: "", rok: "" },
   // Kuchnia, Nowy Targ (Realizacje)
   nowytarg:   { rok: "" },
   // Dom jednorodzinny, Turawa (Wnętrza)
